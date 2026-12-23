@@ -676,3 +676,92 @@ Browser tab icon now uses the PANDA bamboo mark (stalk + leaves from
 on a forest-green rounded tile: `assets/panda-favicon.svg` (source) and
 `assets/panda-favicon.png` (256 px, rendered with Chrome). Set via
 `st.set_page_config(page_icon=...)`; verified served as image/png.
+
+## 2026-12-04: Current overview and landowner drafting proposal
+
+User requested correcting the outdated overview and planning Introduction /
+Property Location drafting from three supervisor-provided management-plan PDFs.
+Work based on main e558d6b, isolated from the dirty old integration checkout.
+
+Changes:
+- Overview now describes PANDA, shared hosted/local provider routing, query
+  evidence, persistence requirements, heuristic grounding limitations and lack
+  of per-user chat isolation. Removed false local-only data claims.
+- Updated landing page flow, navbar/footer/sidebar branding and repository
+  links. Kept existing hosting URL/baseUrl unchanged: current deployment
+  configuration was not verified and no hosting migration was authorized.
+- Added architecture/landowner-plan-drafting.md, clearly PROPOSED. Includes
+  privacy gate, structured intake, page-aware PDF evidence, owner confirmation,
+  typed acreage scopes, grounded drafts, forester review, optional GIS enrichment,
+  exports and acceptance tests. No feature implementation is claimed.
+- Read relevant PDF pages locally with pypdf and rendered/inspected them using
+  pypdfium2. No source PDFs, owner contact details or copied plan paragraphs
+  were added to Git or sent to a hosted model service.
+
+Operational commands (inspection reads omitted here; no Irene operations):
+
+```bash
+git fetch origin main
+git worktree add -b docs/current-overview-landowner-plan '/Users/shishirl/.codex/visualizations/2026/07/17/019f71a8-f409-7671-92fa-1835efa095c0/PANDA-docs-current' FETCH_HEAD
+```
+
+First fetch was locally blocked by network restrictions; approved retry succeeded.
+In the new worktree's docs-site directory, reused existing same-version
+Docusaurus 3.10.2 dependencies without installing packages:
+
+```bash
+ln -s '/Users/shishirl/.codex/visualizations/2026/07/17/019f71a8-f409-7671-92fa-1835efa095c0/PANDA-fastapi-integration/docs-site/node_modules' node_modules
+npm run build
+```
+
+Production build passed; git diff --check passed. Node emitted a localStorage
+experimental warning and Docusaurus could not update its local update-check
+cache; neither prevented the build. No suggested sudo/chown command was run.
+Runtime: Node v26.13.1. Rendered PDF review images are temporary under
+/private/tmp/panda-plan-review, not repository artifacts. This was a documentation
+change only: no commit/push, live deployment, server changes or model calls.
+
+## Landowner plan questionnaire prototype
+
+Created `feature/landowner-plan-prototype` from the docs worktree at
+`e558d6b`, carrying forward the pending overview correction. No changes to
+the PANDA dashboard entry point, the existing data tools, Railway or Irene.
+
+- Added a separate loopback-only Streamlit entry point. A questionnaire
+  becomes a reviewable fact sheet, then two editable draft sections with
+  references to that snapshot. Resubmitting the form invalidates the draft.
+  The text download includes the fact sheet, unanswered items and draft
+  status, and calls out manual edits as unchecked.
+- Distinct acreage scopes and approximate/unknown values are preserved.
+  Templates always supply property text. Optional local Ollama receives
+  only field counts/availability and selects from reviewed style and ordering
+  choices. No service credentials or source PDF content are used, no disk
+  storage is added and there is no external provider fallback.
+- Prototype documentation now distinguishes what works from follow-on PDF
+  extraction, project isolation, forester approval and GIS enrichment.
+
+Commands (Python executable here was the existing
+`PANDA-fastapi-integration/.venv-test/bin/python`):
+
+```bash
+git switch -c feature/landowner-plan-prototype
+python -m pytest -q tests/test_landowner_prototype.py
+python -m pytest -q tests
+cd docs-site
+npm run build
+```
+
+From the repository root, launched the actual site for a browser test:
+
+```bash
+python -m streamlit run landowner_prototype.py --server.address 127.0.0.1 --server.port 8504 --server.headless true --browser.gatherUsageStats false
+```
+
+The restricted sandbox blocked the first loopback bind; scoped retry worked.
+Headless Chrome via the existing Playwright package ran the fictional intake,
+confirmation and download. Checked the draft text, acreage reference, and
+downloaded file header/fact sheet; stopped the server with Ctrl+C afterward.
+Test results: 75 Python tests passed (19 new), Docusaurus production build
+passed, browser flow passed. The optional Ollama request and failure path were
+tested with mocks; no live local model was available and none was installed
+or downloaded. No Railway/Irene runs, no real landowner data used.

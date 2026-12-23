@@ -143,6 +143,23 @@ See [the React + FastAPI migration plan](DASHBOARD_MIGRATION_PLAN.md). The plan
 covers streamed answers, persistent map state, background report/raster jobs,
 chat migration, authentication, tests, deployment, and rollback.
 
+## Landowner plan prototype (local only)
+
+Run the separate Streamlit entry point from the repository root:
+
+```sh
+python -m streamlit run landowner_prototype.py --server.address 127.0.0.1 --server.port 8504 --browser.gatherUsageStats false
+```
+
+Load the fictional example, review the questionnaire facts, then generate and
+edit the Introduction and Property Location drafts. Each generated fact links
+to the questionnaire; the text download remains marked **draft, not approved**.
+The template works offline. Optional local Ollama chooses the voice and paragraph
+order; it receives only field availability and counts, not questionnaire values.
+Use synthetic or approved redacted information only. No uploads, persistence,
+private accounts, or production deployment are provided by the prototype.
+See the [implementation guide](docs-site/docs/architecture/landowner-plan-drafting.md).
+
 ## Chat-first interface and model behavior
 
 New chats open with an original, scalable bamboo-and-leaf SVG mark, the welcome

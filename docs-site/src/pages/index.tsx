@@ -6,24 +6,25 @@ import styles from './index.module.css';
 
 const flow = [
   ['01', 'Question', 'Natural-language forestry question'],
-  ['02', 'Local Qwen', 'Intent and concise explanation'],
-  ['03', 'SQLite', 'Parameterized, reproducible query'],
-  ['04', 'Spatial data', 'CSV, FVS, shapefile and TreeMap'],
-  ['05', 'Evidence', 'Tables, charts and maps'],
+  ['02', 'Data tools', 'Bounded Python and parameterized SQLite'],
+  ['03', 'Evidence', 'Verified results and spatial data'],
+  ['04', 'Model provider', 'Groq, Gemini or local inference'],
+  ['05', 'Answer', 'Explanation, table, chart or map'],
 ];
 
 export default function Home(): ReactNode {
   return (
-    <Layout title="Canopy documentation" description="Local-first forestry AI knowledge base documentation">
+    <Layout title="PANDA documentation" description="Forestry data tools, model providers and deployment boundaries">
       <main>
         <section className={styles.hero}>
           <div className={`container ${styles.heroGrid}`}>
             <div>
               <p className={styles.kicker}>Forestry AI knowledge base</p>
-              <Heading as="h1">Canopy documentation</Heading>
+              <Heading as="h1">PANDA documentation</Heading>
               <p className={styles.lede}>
-                Understand how Canopy queries forestry tables, FVS stand results, shapefiles,
-                and TreeMap rasters—locally, with inspectable SQL and saved chat history.
+                Understand how PANDA queries forestry tables, FVS stand results, shapefiles,
+                and TreeMap rasters, with verified data tools, configurable AI providers,
+                and persistent storage when configured.
               </p>
               <div className={styles.actions}>
                 <Link className="button button--primary button--lg" to="/docs/overview">Start with Section 1</Link>
@@ -39,7 +40,7 @@ export default function Home(): ReactNode {
 
         <section className={styles.flowSection}>
           <div className="container">
-            <Heading as="h2">How Canopy works</Heading>
+            <Heading as="h2">How a PANDA data question works</Heading>
             <div className={styles.flow}>
               {flow.map(([number, title, detail]) => (
                 <div className={styles.flowStep} key={number}>
